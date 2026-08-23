@@ -1,0 +1,94 @@
+/* ---------------------------------------------------------------------------
+   design tokens.
+
+   the visual language borrows from the skatepark, not the fitness app.
+   fitness trackers are clinical: thin type, lots of white, ring charts. this is the
+   opposite register. industrial, high-contrast, built to be read at arm's
+   length in a loud concrete room. 
+   type is condensed and heavy like the lettering on ramps and grip tape. 
+   the one accent is a hazard yellow, the colour of the "watch out" tape round a bowl's coping.
+
+   one-handed operation is the governing constraint. primary actions are large,
+   bottom-anchored, and reachable with a thumb.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* v2 aesthetic pass, wheat theme: warm, light, premium background replacing
+     the dark palette. dark ink for contrast on a light surface. still pure
+     CSS + one inline SVG illustration, no new dependencies. */
+  --bg: #f3e6c8;
+  --bg-2: #ead9ae;
+  --surface: #fffaf0;
+  --surface-hi: #f7edd6;
+  --line: #e0cfa0;
+  --ink: #2c2416;
+  --ink-dim: #6b5d3e;
+  --ink-faint: #a4936a;
+  --hazard: #e0a800;
+  --hazard-2: #ffcf3f;
+  --hazard-ink: #1c1608;
+  --electric: #7a4fd6;
+  --electric-2: #9b74e8;
+  --land: #1f9d5c;
+  --land-2: #3fc37f;
+  --bail: #cbb98a;
+
+  --r: 20px;
+  --r-sm: 13px;
+  --pad: 20px;
+
+  --glow-hazard: 0 8px 28px rgba(224,168,0,0.35), 0 2px 8px rgba(224,168,0,0.25);
+  --glow-electric: 0 8px 24px rgba(122,79,214,0.3);
+  --glow-land: 0 6px 22px rgba(31,157,92,0.3);
+  --shadow-card: 0 4px 18px rgba(44,36,22,0.12);
+
+  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* the app lives in a phone-width column, centred on larger screens so the
+   desktop demo still reads as a phone app. */
+.app {
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.display { font-family: var(--font-display); }
+
+/* numbers that change (counts, timer) use tabular figures so they don't jitter. */
+.tnum { font-variant-numeric: tabular-nums; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* visible keyboard focus, kept even though the target is touch. */
+:focus-visible {
+  outline: 2px solid var(--hazard);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tap-pulse:active { transform: scale(0.97); transition: transform 0.06s; }
+}
